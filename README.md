@@ -1,0 +1,47 @@
+# Análisis de resultados de admisión UNAM 2018–2026
+
+¿El examen de admisión a licenciatura de 2026, aplicado por primera vez en línea, produjo resultados distintos a los de años anteriores? Este proyecto analiza **1.48 millones de resultados individuales** y las estadísticas de **1,958 combinaciones carrera–plantel–concurso** para responderlo con evidencia estadística.
+
+## Contexto
+Hasta 2025 el examen se aplicaba de forma presencial. En 2026 se aplicó en línea y los resultados publicados mostraron más puntajes altos, aumentos en los aciertos mínimos de ingreso y muchos aspirantes cerca del puntaje máximo (120). El objetivo es determinar si esas diferencias son variación normal entre concursos o un cambio significativo en la distribución.
+
+## Hallazgos principales
+> ⟨Completar con los resultados del notebook 3⟩
+
+- **Global:** la distribución de aciertos de 2026 difiere de la histórica (KS: D = ⟨…⟩, p < 0.001) con un efecto ⟨magnitud⟩ (δ de Cliff = ⟨…⟩).
+- **Contra la variación habitual:** el cambio 2025→2026 es ⟨…⟩ veces mayor que el mayor cambio interanual de 2018–2025.
+- **Por área:** aumento significativo en las cuatro áreas (Holm); el mayor efecto está en el Área ⟨…⟩.
+- **Por carrera:** ⟨…⟩ % de las carreras–plantel muestran un aumento significativo (FDR 5 %).
+- **Puntaje mínimo:** la mediana del cambio 2025→2026 fue de ⟨…⟩ aciertos, frente a ⟨…⟩ en años anteriores.
+
+## Datos
+Resultados oficiales publicados por la DGAE-UNAM (2018–2026), extraídos mediante web scraping.
+
+| Archivo | Contenido |
+|---|---|
+| `datos/estadisticas_alumnos_UNAM.parquet` | Resultado individual por aspirante (año, concurso, área, carrera, plantel, aciertos, seleccionado). |
+| `datos/estadisticas_carreras_UNAM.parquet` | Estadísticas por carrera–plantel (oferta, aspirantes, presentaron examen, aciertos mínimos, seleccionados). |
+| `datos/catalogos/` | Catálogos para unificar nombres de carreras y planteles. |
+| `datos/*_corregido.parquet` | Bases limpias generadas por el notebook 1. |
+
+## Metodología
+1. **[Preparación y validación](1_Preparacion_y_validacion_de_datos.ipynb):** tipos de datos, unificación de catálogos, validación cruzada entre ambas bases (aspirantes, presentaron examen, seleccionados) y exclusión de registros sin puntaje válido.
+2. **[Análisis exploratorio](2_Analisis_exploratorio_de_los_resultados.ipynb):** distribuciones por año y área, puntajes perfectos, comparación por carrera (2026 vs histórico) y cambio anual del puntaje mínimo.
+3. **[Pruebas estadísticas](3_Pruebas_estadisticas.ipynb):** Kolmogorov–Smirnov, Mann–Whitney U, δ de Cliff y g de Hedges; comparaciones interanuales; correcciones de Holm y Benjamini–Hochberg; Kruskal–Wallis entre áreas y Wilcoxon de rangos con signo para los puntajes mínimos.
+
+Se usan pruebas no paramétricas porque los aciertos son discretos y asimétricos. Con muestras tan grandes casi cualquier diferencia es significativa, por eso las conclusiones se basan en el **tamaño del efecto**.
+
+## Limitaciones
+- Estudio observacional: muestra que 2026 es distinto, no la causa.
+- No hay identificador persistente entre años; un aspirante puede aparecer en varios años.
+- Solo se incluyen aspirantes con puntaje válido.
+
+## Cómo reproducir
+Cada notebook se abre en Google Colab con el botón de su encabezado y lee los datos directamente de la carpeta `datos/` del repositorio.
+
+```
+pandas · numpy · scipy · matplotlib · seaborn · pyarrow · openpyxl
+```
+
+## Autor
+Isaac Daniel Pérez · Matemáticas Aplicadas, Facultad de Ciencias, UNAM · ⟨LinkedIn⟩
