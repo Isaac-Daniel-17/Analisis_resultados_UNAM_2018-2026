@@ -37,7 +37,13 @@ Se usan pruebas no paramétricas porque los aciertos son discretos y asimétrico
 - Solo se incluyen aspirantes con puntaje válido.
 
 ## Cómo reproducir
-Cada notebook se abre en Google Colab con el botón de su encabezado y lee los datos directamente de la carpeta `datos/` del repositorio.
+Cada notebook se abre y ejecuta en Google Colab (*Entorno de ejecución → Ejecutar todo*); los datos se leen directamente de la carpeta `datos/` del repositorio.
+
+| Notebook | Colab |
+|---|---|
+| 1. Preparación y validación de datos | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Isaac-Daniel-17/Analisis_resultados_UNAM_2018-2026/blob/main/1_Preparacion_y_validacion_de_datos.ipynb) |
+| 2. Análisis exploratorio | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Isaac-Daniel-17/Analisis_resultados_UNAM_2018-2026/blob/main/2_Analisis_exploratorio_de_los_resultados.ipynb) |
+| 3. Pruebas estadísticas | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Isaac-Daniel-17/Analisis_resultados_UNAM_2018-2026/blob/main/3_Pruebas_estadisticas.ipynb) |
 
 ```
 pandas · numpy · scipy · matplotlib · seaborn · pyarrow · openpyxl
