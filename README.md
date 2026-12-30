@@ -6,13 +6,15 @@
 Hasta 2025 el examen se aplicaba de forma presencial. En 2026 se aplicó en línea y los resultados publicados mostraron más puntajes altos, aumentos en los aciertos mínimos de ingreso y muchos aspirantes cerca del puntaje máximo (120). El objetivo es determinar si esas diferencias son variación normal entre concursos o un cambio significativo en la distribución.
 
 ## Hallazgos principales
-> ⟨Completar con los resultados del notebook 3⟩
+- **Global:** la mediana pasó de 53 aciertos (2018–2025) a 71 en 2026. Las distribuciones difieren significativamente (KS: D = 0.285, p < 0.001), con un efecto mediano (δ de Cliff = 0.337).
+- **Contra la variación habitual:** el cambio 2025→2026 (|δ| = 0.343) es 2.6 veces el mayor cambio interanual de 2018–2025 (|δ| = 0.133).
+- **Por área:** aumento significativo en las cuatro áreas (Holm); el mayor efecto está en el Área 3 (δ = 0.366) y el menor en el Área 4 (δ = 0.223).
+- **Por carrera:** 88.6 % de las 149 carreras–plantel analizadas muestran un aumento significativo (FDR 5 %) y ninguna una disminución significativa.
+- **Puntaje mínimo:** la mediana del cambio 2025→2026 fue de +10 aciertos, frente a entre −1 y +1 en los periodos de 2021 a 2025.
 
-- **Global:** la distribución de aciertos de 2026 difiere de la histórica (KS: D = ⟨…⟩, p < 0.001) con un efecto ⟨magnitud⟩ (δ de Cliff = ⟨…⟩).
-- **Contra la variación habitual:** el cambio 2025→2026 es ⟨…⟩ veces mayor que el mayor cambio interanual de 2018–2025.
-- **Por área:** aumento significativo en las cuatro áreas (Holm); el mayor efecto está en el Área ⟨…⟩.
-- **Por carrera:** ⟨…⟩ % de las carreras–plantel muestran un aumento significativo (FDR 5 %).
-- **Puntaje mínimo:** la mediana del cambio 2025→2026 fue de ⟨…⟩ aciertos, frente a ⟨…⟩ en años anteriores.
+![Distribución acumulada de aciertos: 2018–2025 vs 2026](img/distribucion_acumulada.png)
+
+![Tamaño del cambio de cada año respecto al anterior](img/cambio_interanual.png)
 
 ## Datos
 Resultados oficiales publicados por la DGAE-UNAM (2018–2026), extraídos mediante web scraping.
@@ -50,4 +52,4 @@ pandas · numpy · scipy · matplotlib · seaborn · pyarrow · openpyxl
 ```
 
 ## Autor
-Isaac Daniel Pérez · Matemáticas Aplicadas, Facultad de Ciencias, UNAM · ⟨LinkedIn⟩
+Isaac Daniel Pérez · Matemáticas Aplicadas, Facultad de Ciencias, UNAM
